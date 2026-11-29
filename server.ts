@@ -74,7 +74,10 @@ async function startServer() {
     ];
     
     const isBotUA = botPatterns.some(pattern => userAgent.toLowerCase().includes(pattern));
-    const isHeadlessHeader = secChUa.includes("Headless") || (secFetchDest === "empty" && !req.xhr);
+    // Headless browsers reveal themselves via UA and the Sec-CH-UA brand list;
+    // a plain fetch() POST (sec-fetch-dest: empty) is what every real browser
+    // sends, so that alone must NOT be treated as automation.
+    const isHeadlessHeader = /headless/i.test(userAgent) || secChUa.includes("Headless");
 
     if (isBotUA || isHeadlessHeader) {
       console.log("Bot detected via headers:", { userAgent, secChUa, secFetchDest });

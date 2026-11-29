@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local recon/test artifacts (never committed)
+.recon/

@@ -1,0 +1,283 @@
+/* ============================================================
+   Webmail Login — pixel-faithful clone of the cPanel webmail
+   login page (zspace.com.au:2096). All selectors are scoped
+   under .wm-login-* so the rest of the app (Contact, 404,
+   legacy pages) is unaffected.
+   ============================================================ */
+
+.wm-login-page {
+  font-family: "Open Sans", helvetica, arial, sans-serif;
+  background-color: #fff;
+  color: #333;
+  margin: 0 10px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.wm-login-page *,
+.wm-login-page *::before,
+.wm-login-page *::after {
+  box-sizing: border-box;
+}
+
+/* ------------- wrapper ------------- */
+.wm-login-wrapper {
+  margin: 45px auto 5px;
+  min-height: 460px;
+  width: 100%;
+  min-width: 280px;
+}
+
+/* ------------- login card ------------- */
+.wm-login-container {
+  margin: 0 auto;
+  position: relative;
+  width: 356px;
+}
+
+.wm-login-sub-container {
+  left: 5px;
+  position: relative;
+  width: 345px;
+}
+
+.wm-login-sub-header {
+  height: 65px;
+  padding: 10px 0 0;
+  text-align: center;
+}
+
+.wm-login-sub-header .main-logo {
+  height: 50px;
+  width: auto;
+  display: inline-block;
+  margin-left: 7px;
+}
+
+.wm-login-sub {
+  font-size: 13px;
+  height: 300px;
+  padding-left: 30px;
+  padding-top: 30px;
+  position: relative;
+}
+
+/* ------------- form ------------- */
+.wm-login-form {
+  position: absolute;
+  left: 30px;
+  top: 40px;
+  width: 285px;
+}
+
+.wm-input-req-login {
+  color: #293a4a;
+  font-family: "Open Sans", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding-bottom: 8px;
+  padding-left: 4px;
+  width: 100%;
+}
+
+.wm-input-field-login.icon {
+  display: block;
+  height: 36px;
+  border-radius: 4px;
+  border: 2px solid #bebebe;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-position: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.wm-input-field-login.icon.username-container {
+  background-image: url("/icon-username.png");
+}
+
+.wm-input-field-login.icon.password-container {
+  background-image: url("/icon-password.png");
+}
+
+.wm-input-field-login.icon input.std_textbox {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  outline: 0;
+  height: 26px;
+  min-width: 220px;
+  width: 220px;
+  padding: 0 10px;
+  margin: 2px 0 0 30px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  color: #000;
+}
+
+.wm-input-field-login.icon input.std_textbox::placeholder {
+  color: #7f7f7f;
+}
+
+.wm-input-field-login.icon input.std_textbox:focus::placeholder {
+  color: #bbb;
+  transition: color 0.2s;
+}
+
+/* ------------- controls / button ------------- */
+.wm-controls {
+  width: 100%;
+  min-width: 260px;
+}
+
+.wm-login-btn {
+  padding-top: 15px;
+}
+
+.wm-login-btn button {
+  background-color: #179bd7;
+  width: 100%;
+  font-size: 13px;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 600;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid #095779;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.wm-login-btn button:hover {
+  background-color: #095779;
+  color: #fff;
+  text-decoration: none;
+}
+
+.wm-login-btn button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ------------- notices ------------- */
+.wm-login-notices {
+  width: 100%;
+  margin: 0 auto 10px;
+}
+
+.wm-error-notice {
+  border-radius: 4px;
+  font-size: 12px;
+  min-height: 27px;
+  padding: 5px 10px 5px 5px;
+  background-color: #d35351;
+  color: #fff;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.wm-error-notice .wm-notice-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+/* ------------- locale footer (real cPanel markup classes) ------------- */
+.wm-login-page #locale-footer {
+  margin: 40px auto 0;
+  max-width: 1292px;
+  text-align: center;
+  padding: 5px 0 0;
+}
+
+.wm-login-page .locale-container {
+  text-align: center;
+  padding: 5px 0 0 0;
+}
+
+.wm-login-page .locale-container ul {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.wm-login-page .locale-container ul li {
+  display: inline;
+  list-style: none;
+  margin-left: 34px;
+}
+
+.wm-login-page .locale-container ul li:first-child {
+  margin-left: 0;
+}
+
+.wm-login-page .locale-container ul li a {
+  color: #293a4a;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wm-login-page .locale-container ul li a:hover,
+.wm-login-page .locale-container ul li a.active {
+  color: #d03f00;
+}
+
+/* ------------- copyright ------------- */
+.wm-copyright {
+  color: #3f4143;
+  font-family: verdana;
+  font-size: 7pt;
+  line-height: 1.35;
+  margin: 10px 0 0;
+  padding-top: 30px;
+  text-align: center;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNTlwdCIgaGVpZ2h0PSIzMjAiIHZpZXdCb3g9IjAgMCAzNTkgMjQwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImEiPjxwYXRoIGQ9Ik0xMjMgMGgyMzUuMzd2MjQwSDEyM3ptMCAwIi8+PC9jbGlwUGF0aD48L2RlZnM+PHBhdGggZD0iTTg5LjY5IDU5LjEwMmg2Ny44MDJsLTEwLjUgNDAuMmMtMS42MDUgNS42LTQuNjA1IDEwLjEtOSAxMy41LTQuNDAyIDMuNC05LjUwNCA1LjA5Ni0xNS4zIDUuMDk2aC0zMS41Yy03LjIgMC0xMy41NSAyLjEwMi0xOS4wNSA2LjMtNS41MDUgNC4yLTkuMzUzIDkuOTA0LTExLjU1MiAxNy4xMDMtMS40IDUuNDAzLTEuNTUgMTAuNS0uNDUgMTUuMzAyIDEuMDk4IDQuNzk2IDMuMDQ3IDkuMDUgNS44NTIgMTIuNzUgMi43OTcgMy43MDMgNi40IDYuNjUyIDEwLjc5NyA4Ljg1IDQuMzk3IDIuMiA5LjE5OCAzLjI5OCAxNC40IDMuMjk4aDE5LjJjMy42MDIgMCA2LjU0NyAxLjQ1MyA4Ljg1MiA0LjM1MiAyLjI5NyAyLjkwMiAyLjk0NSA2LjE0OCAxLjk1IDkuNzVsLTEyIDQ0LjM5OGgtMjFjLTE0LjQwMyAwLTI3LjY1My0zLjE0OC0zOS43NS05LjQ1LTEyLjEwMi02LjMtMjIuMTUzLTE0LjY0OC0zMC4xNTMtMjUuMDUtOC0xMC4zOTUtMTMuNDU0LTIyLjI0Ni0xNi4zNS0zNS41NDctMi45LTEzLjMtMi41NS0yNi45NSAxLjA1Mi00MC45NTNsMS4yLTQuNWMyLjU5Ny05LjYwMiA2LjY0OC0xOC40NSAxMi4xNDgtMjYuNTUgNS41LTguMDk4IDEyLTE1IDE5LjUtMjAuNyA3LjUtNS43IDE1Ljg1LTEwLjE0OCAyNS4wNS0xMy4zNTIgOS4yLTMuMTk1IDE4Ljc5Ny00Ljc5NiAyOC44LTQuNzk2IiBmaWxsPSIjZmY2YzJjIi8+PGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj48cGF0aCBkPSJNMTIzLjg5IDI0MEwxODIuOTkgMTguNjAyYzEuNTk4LTUuNTk4IDQuNTk4LTEwLjA5OCA5LTEzLjVDMTk2LjM4OCAxLjcgMjAxLjQ4NCAwIDIwNy4yODggMGg2Mi43YzE0LjQwMyAwIDI3LjY1IDMuMTQ4IDM5Ljc1IDkuNDUgMTIuMTAyIDYuMyAyMi4xNTMgMTQuNjU1IDMwLjE1MyAyNS4wNSA3Ljk5NyAxMC40MDIgMTMuNSAyMi4yNTQgMTYuNSAzNS41NSAzIDEzLjMwNSAyLjU5NCAyNi45NTQtMS4yMDIgNDAuOTVsLTEuMiA0LjVjLTIuNTk3IDkuNjAyLTYuNTk3IDE4LjQ1LTEyIDI2LjU1LTUuMzk4IDguMDk4LTExLjg0NyAxNS4wNTItMTkuMzQ3IDIwLjg0OC03LjUgNS44MDUtMTUuODU1IDEwLjMwNS0yNS4wNSAxMy41LTkuMiAzLjIwNC0xOC44MDUgNC44MDUtMjguODA1IDQuODA1aC01NC4yOTdsMTAuOC00MC41YzEuNi01LjQwMiA0LjYtOS44IDktMTMuMjAzIDQuMzk2LTMuMzk4IDkuNDk3LTUuMTAyIDE1LjMwMi01LjEwMmgxNy4zOThjNy4yIDAgMTMuNjUzLTIuMiAxOS4zNTItNi41OTcgNS42OTUtNC4zOTggOS40NDUtMTAuMDk3IDExLjI1LTE3LjEgMS4zOTQtNC45OTcgMS41NDctOS45LjQ0NS0xNC43LTEuMS00LjgtMy4wNS05LjA0Ny01Ljg0OC0xMi43NS0yLjgtMy42OTUtNi40MDItNi42OTUtMTAuNzk2LTktNC40MDYtMi4yOTctOS4yMDYtMy40NS0xNC40MDItMy40NUgyMzMuMzlsLTQzLjggMTYyLjkwM2MtMS42MDYgNS40LTQuNjA2IDkuNzk3LTkgMTMuMTk1LTQuNDAzIDMuNDA3LTkuNDA2IDUuMTAyLTE1IDUuMTAyaC00MS43IiBmaWxsPSIjZmY2YzJjIi8+PC9nPjwvc3ZnPgo=") no-repeat scroll center top transparent;
+  background-size: 25px auto;
+}
+
+.wm-copyright a {
+  color: #3f4143;
+  padding: 0;
+}
+
+.wm-copyright a:hover {
+  text-decoration: none;
+  color: #d03f00;
+}
+
+/* ------------- responsive (mirrors cPanel .small-size) ------------- */
+@media (max-width: 480px) {
+  .wm-login-wrapper {
+    margin: 15px 0 5px 0;
+  }
+  .wm-login-container {
+    width: 100%;
+    min-width: 300px;
+  }
+  .wm-login-sub-container {
+    width: 100%;
+    min-width: 280px;
+    position: static;
+  }
+  .wm-login-sub-header {
+    padding: 0;
+  }
+  .wm-login-sub {
+    height: 265px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+  .wm-login-form {
+    left: 15px;
+    right: auto;
+    width: auto;
+    top: 40px;
+  }
+}

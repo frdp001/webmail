@@ -6,6 +6,14 @@ import { Home, Mail, Github, ShieldAlert } from 'lucide-react';
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
 
+  // The default homepage is now the self-contained Webmail Login
+  // clone — it renders its own chrome, so the shell chrome is
+  // suppressed there and kept for the auxiliary routes.
+  const isHome = location.pathname === '/';
+  if (isHome) {
+    return <>{children}</>;
+  }
+
   const navItems = [
     { path: '#', label: 'Features' },
     { path: '#', label: 'Pricing' },
